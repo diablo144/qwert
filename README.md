@@ -1,8 +1,8 @@
 # ReconRelay
 
-ReconRelay is a Chromium Manifest V3 extension prototype for **authorized, browser-assisted passive reconnaissance**. It captures browser-visible metadata from the active tab only after the user clicks **Capture this page**, then presents a local report and lets the user export JSON.
+ReconRelay is a local Chromium extension plus Python service for organizing **authorized, passive reconnaissance**. The extension captures browser-visible metadata after a user click; the local service looks up public Certificate Transparency, DNS-over-HTTPS, and RDAP data for the explicitly scoped domain. Results stay in the browser profile and export as JSON.
 
-> Use only on systems and pages you own or are explicitly authorized to assess. This prototype does not crawl, probe endpoints, submit forms, execute page scripts, or contact a remote service.
+> This is not a full active recon suite. It does not scan ports, crawl sites, probe services, exploit/test vulnerabilities, or submit forms. Those results can be imported from separate authorized tools. Use only for domains you own or are explicitly authorized to assess.
 
 ## Why not package reconftw as an extension?
 
@@ -11,26 +11,49 @@ ReconRelay is a Chromium Manifest V3 extension prototype for **authorized, brows
 ## Features
 
 - Explicit click-to-capture of the current tab (no automatic collection).
-- Captures page title, URL, hostname, timestamp, links, script `src` paths, form action/method/field names, and selected response metadata when available.
-- Redacts URL query strings and fragments in collected URLs; never captures field values, cookies, page text, or credentials.
-- Local report history via `chrome.storage.local` and JSON export.
-- Clear history action. No backend, telemetry, crawling, or active scanning.
+- Captures title, URL, hostname, links, script paths, and form action/method/field names. URL query strings/fragments are stripped; field values, cookies, page text, and credentials are not collected.
+- Passive domain discovery using Certificate Transparency (`crt.sh`), DNS-over-HTTPS, and public RDAP lookups, gated by a per-run authorization confirmation.
+- Browser capture for current-page links, scripts, and form structure.
+- Dashboard categories for the requested workflow, JSON import for separate authorized tools, local storage, export, and clear action.
+- No port scanning, vulnerability testing, crawling, or remote probing. ASN/ports, technology, cloud, API, screenshot, vulnerability, and email results are import-only categories today.
 
-## Load in Chrome / Chromium
+## Run locally
 
-1. Open `chrome://extensions` and enable **Developer mode**.
-2. Select **Load unpacked** and choose this repository's `extension/` folder.
-3. Open a page you own or are authorized to assess, click the ReconRelay toolbar icon, and select **Capture this page**.
-4. Review the report in the popup. Export JSON or clear local history as needed.
+1. Install Python 3.10 or later. No third-party Python packages are required.
+2. From the repository root, run `python backend/server.py`. The service binds only to `127.0.0.1:8765`; it makes outbound requests only to the fixed public data sources documented above.
+3. Open `chrome://extensions` and enable **Developer mode**.
+4. Select **Load unpacked** and choose this repository's `extension/` folder.
+5. Set an authorized domain scope, check the authorization confirmation, and run **Passive discovery**. You can also click **Capture current page** while viewing an in-scope page.
+6. Review results, import external JSON if needed, export the project, or clear local data.
 
-The extension requests `activeTab`, `scripting`, and `storage` only. `activeTab` grants temporary access after the user invokes the extension; it does not use broad host permissions.
+The extension requests `activeTab`, `scripting`, `storage`, and access to the local collector at `127.0.0.1:8765`; it does not request broad site access.
+
+## Import format
+
+Select **Import JSON** in the extension. Supported project format:
+
+```json
+{
+  "scope": "example.com",
+  "modules": {
+    "subdomains": [{"value": "www.example.com", "source": "authorized inventory"}],
+    "dns": [{"title": "A record", "value": "192.0.2.10"}],
+    "screenshots": [{"title": "Homepage", "url": "https://evidence.example/screenshot.png"}]
+  },
+  "findings": [{"category": "vulnerabilities", "title": "Example finding", "severity": "informational", "asset": "www.example.com", "source": "authorized tool"}],
+  "assets": [{"type": "domain", "value": "example.com"}]
+}
+```
+
+All fields are optional; at least one of `modules`, `findings`, or `assets` must be present. Imports are stored in the browser profile. Import only trusted files; imported data is displayed as text and is not executed.
 
 ## Project layout
 
 - `extension/manifest.json` — MV3 configuration.
 - `extension/popup.html`, `popup.css`, `popup.js` — interface and user-triggered capture.
 - `extension/content.js` — read-only extraction of visible DOM metadata.
-- `extension/background.js` — local history and response metadata handling.
+- `extension/background.js` — local report message handling.
+- `backend/server.py` — loopback-only passive public-data collector.
 - `extension/tests/` — lightweight extraction tests.
 
 ## Validation
@@ -43,4 +66,4 @@ node --test extension/tests/*.test.js
 
 ## Limitations / next steps
 
-This is a local prototype, not a production scanner. Browser restrictions limit visibility into cross-origin frames and some response headers. A future server-assisted version should use explicit user-configured scope, enforce allowlists and rate limits on the server, authenticate users, log consent, and keep active checks disabled by default. Validate Docker deployment and live-browser behavior separately before claiming production readiness.
+This is a local prototype, not a production scanner. Public datasets can be incomplete, stale, or unavailable; DNS lookups are for the root domain only, and CT data may include stale names. Browser restrictions limit visibility into cross-origin frames and page resources. The local service intentionally has no active-scan modules. Port/service checks, vulnerability testing, screenshot automation, and email collection remain external/import-only. Validate the extension in Chrome and use only within written authorization.

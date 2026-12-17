@@ -2,10 +2,13 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReconRelay</title><link rel="stylesheet" href="popup.css"></head>
 <body>
-  <header><div class="eyebrow">AUTHORIZED PASSIVE CAPTURE</div><h1>ReconRelay</h1><p>Collect browser-visible metadata from the current tab.</p></header>
-  <button id="capture">Capture this page</button>
-  <div id="status" role="status"></div>
-  <section id="latest" hidden><h2>Latest report</h2><div id="summary"></div><div class="actions"><button id="export" class="secondary">Export JSON</button><button id="clear" class="secondary danger">Clear history</button></div></section>
-  <footer>No crawling, probing, or form submission. Use only with authorization.</footer>
-  <script src="popup.js"></script>
+<header><div class="brand"><div class="mark">R</div><div><div class="eyebrow">AUTHORIZED ASSESSMENT WORKSPACE</div><h1>ReconRelay</h1></div></div><p>Collect browser-visible evidence and organize authorized reconnaissance results.</p></header>
+<section class="scope"><label for="scope">Assessment scope</label><div class="scope-row"><input id="scope" placeholder="example.com (your authorized domain)" maxlength="253"><button id="save-scope" class="quiet">Save scope</button></div><small>Scope is a local project label; it does not authorize testing.</small></section>
+<section class="passive"><div><h2>Passive domain discovery</h2><p>Queries Certificate Transparency, DNS-over-HTTPS, and public RDAP records.</p></div><label class="consent"><input id="authorized" type="checkbox"> I am authorized to assess this domain</label><button id="discover">Run passive discovery</button></section>
+<section class="workflow"><div class="section-head"><div><h2>Workflow</h2><p>Import results produced by your authorized tools.</p></div><label class="import">Import JSON<input id="import-file" type="file" accept=".json,application/json"></label></div><div id="workflow-list" class="workflow-list"></div></section>
+<section class="capture"><div><h2>Browser capture</h2><p>Read-only metadata from the active tab. No crawl or extra requests.</p></div><button id="capture">Capture current page</button></section>
+<div id="status" role="status"></div>
+<section class="results"><div class="section-head"><div><h2>Collected results</h2><p id="result-count">No imported findings yet.</p></div><div class="actions"><button id="export" class="quiet">Export project</button><button id="clear" class="quiet danger">Clear</button></div></div><div id="results-list" class="results-list"><div class="empty">Import a results JSON file or capture the active page.</div></div></section>
+<footer>Local-only prototype. Active scanning and vulnerability testing are not performed by the extension. Use only with explicit authorization.</footer>
+<script src="popup.js"></script>
 </body></html>
