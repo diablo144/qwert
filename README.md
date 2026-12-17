@@ -11,7 +11,8 @@ ReconRelay is a local Chromium extension plus Python service for organizing **au
 ## Features
 
 - Explicit click-to-capture of the current tab (no automatic collection).
-- Captures title, URL, hostname, links, script paths, and form action/method/field names. URL query strings/fragments are stripped; field values, cookies, page text, and credentials are not collected.
+- Captures title, URL, hostname, links, script paths, and form action/method/field names. URL query strings/fragments and form values are excluded from page capture.
+- DevTools panel analyzes the current page's HAR for same-origin requests and available JavaScript response bodies. It flags key-like assignments and sensitive query parameter names, masks candidate values, and never uploads or saves scan content. False positives are expected.
 - Passive domain discovery using Certificate Transparency (`crt.sh`), DNS-over-HTTPS, and public RDAP lookups, gated by a per-run authorization confirmation.
 - Browser capture for current-page links, scripts, and form structure.
 - Dashboard categories for the requested workflow, JSON import for separate authorized tools, local storage, export, and clear action.
@@ -25,8 +26,9 @@ ReconRelay is a local Chromium extension plus Python service for organizing **au
 4. Select **Load unpacked** and choose this repository's `extension/` folder.
 5. Set an authorized domain scope, check the authorization confirmation, and run **Passive discovery**. You can also click **Capture current page** while viewing an in-scope page.
 6. Review results, import external JSON if needed, export the project, or clear local data.
+7. For JavaScript/network review, open Chrome DevTools on the in-scope page, reload it with the **Network** panel open, then select the **ReconRelay** DevTools panel. Confirm authorization and choose **Analyze loaded traffic**.
 
-The extension requests `activeTab`, `scripting`, `storage`, and access to the local collector at `127.0.0.1:8765`; it does not request broad site access.
+The extension uses the DevTools API to read the current tab's HAR; it does not request broad site access. The analyzer requires an exact saved scope match (domain or subdomain) and further limits analysis to the inspected page's origin.
 
 ## Import format
 
@@ -53,6 +55,8 @@ All fields are optional; at least one of `modules`, `findings`, or `assets` must
 - `extension/popup.html`, `popup.css`, `popup.js` — interface and user-triggered capture.
 - `extension/content.js` — read-only extraction of visible DOM metadata.
 - `extension/background.js` — local report message handling.
+- `extension/devtools.html`, `devtools.js`, `panel.html`, `panel.js` — DevTools HAR analysis UI and scope gate.
+- `extension/secret-scan.js` — local secret-pattern matching with masked-only output.
 - `backend/server.py` — loopback-only passive public-data collector.
 - `extension/tests/` — lightweight extraction tests.
 

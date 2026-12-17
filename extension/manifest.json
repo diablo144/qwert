@@ -2,12 +2,13 @@
   "manifest_version": 3,
   "name": "ReconRelay",
   "version": "0.1.0",
-  "description": "User-triggered, local capture of browser-visible page metadata for authorized assessments.",
+  "description": "User-triggered, local passive reconnaissance and same-origin JavaScript exposure review for authorized assessments.",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["http://127.0.0.1:8765/*"],
   "action": {
     "default_title": "ReconRelay",
     "default_popup": "popup.html"
   },
-  "background": { "service_worker": "background.js" }
+  "background": { "service_worker": "background.js" },
+  "devtools_page": "devtools.html"
 }
