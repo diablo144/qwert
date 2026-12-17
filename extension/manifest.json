@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "User-triggered, local capture of browser-visible page metadata for authorized assessments.",
   "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
   "action": {
     "default_title": "ReconRelay",
     "default_popup": "popup.html"
