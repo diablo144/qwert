@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "ReconRelay",
+  "version": "0.1.0",
+  "description": "User-triggered, local capture of browser-visible page metadata for authorized assessments.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "ReconRelay",
+    "default_popup": "popup.html"
+  },
+  "background": { "service_worker": "background.js" }
+}
