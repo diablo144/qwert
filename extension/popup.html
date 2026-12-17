@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReconRelay</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><div class="eyebrow">AUTHORIZED PASSIVE CAPTURE</div><h1>ReconRelay</h1><p>Collect browser-visible metadata from the current tab.</p></header>
+  <button id="capture">Capture this page</button>
+  <div id="status" role="status"></div>
+  <section id="latest" hidden><h2>Latest report</h2><div id="summary"></div><div class="actions"><button id="export" class="secondary">Export JSON</button><button id="clear" class="secondary danger">Clear history</button></div></section>
+  <footer>No crawling, probing, or form submission. Use only with authorization.</footer>
+  <script src="popup.js"></script>
+</body></html>
