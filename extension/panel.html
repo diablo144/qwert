@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReconRelay Analysis</title><link rel="stylesheet" href="devtools.css"></head>
+<body>
+<header><div><h1>ReconRelay · JS & Network Review</h1><p>Read-only analysis of the current tab's recorded DevTools requests. Same-origin and saved scope only.</p></div><button id="scan">Analyze loaded traffic</button></header>
+<div class="scopebar"><label><input id="consent" type="checkbox"> I own or am authorized to review this scope</label><span id="scope"></span></div>
+<div id="status" role="status">Open the Network tab, reload the in-scope page, then run the analysis.</div>
+<section class="cards"><div><strong id="req-count">0</strong><small>requests analyzed</small></div><div><strong id="js-count">0</strong><small>script bodies reviewed</small></div><div><strong id="finding-count">0</strong><small>potential exposures</small></div></section>
+<section><h2>Potential secret-like values</h2><p class="hint">Values are masked before display and are never saved or sent. Review confirmed hits in your source; false positives are expected.</p><div id="findings" class="empty">No analysis run yet.</div></section>
+<section><h2>Network inventory</h2><div id="network" class="empty">Only same-origin requests are included.</div></section>
+<footer>Does not inspect third-party origins, cookies, local storage, or hidden browser data. HAR response bodies depend on Chrome availability.</footer>
+<script src="panel.js"></script></body></html>
